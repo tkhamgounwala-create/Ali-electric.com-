@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Electric Service - Reliable Electrical Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-teal': '#004D4D',
+                        'champagne-gold': '#E6C200',
+                        'ivory-white': '#FAFAF5',
+                        'slate-grey': '#3E4E50',
+                        'lime-green': '#32CD32'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'slide-right': 'slideRight 0.8s ease-out',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes slideRight {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #E6C200; }
+            to { box-shadow: 0 0 20px #E6C200, 0 0 30px #E6C200; }
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 77, 77, 0.8), rgba(0, 77, 77, 0.8)), 
+                        url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 77, 77, 0.2);
+        }
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            max-height: 80%;
+            margin-top: 5%;
+            animation: slideUp 0.5s ease;
+        }
+        
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close:hover {
+            color: #E6C200;
+        }
+        
+        .mobile-menu {
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            display: block;
+        }
+        
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .scroll-animate.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .image-hover {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .image-hover:hover img {
+            transform: scale(1.1);
+        }
+        
+        .image-hover img {
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-glow:hover {
+            animation: glow 0.5s ease-in-out;
+        }
+        
+        @media (max-width: 768px) {
+            .desktop-menu {
+                display: none;
+            }
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .parallax {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body class="bg-ivory-white text-slate-grey">
+    <!-- Header & Navigation -->
+    <header class="bg-deep-teal text-ivory-white shadow-lg fixed w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-champagne-gold animate-pulse-slow">
+                    <i class="fas fa-bolt mr-2 animate-bounce-slow"></i>Ali Electric Service
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="desktop-menu hidden md:flex space-x-6">
+                    <a href="#home" class="hover:text-champagne-gold transition-all duration-300 hover:scale-110">Home</a>
+                    <a href="#about" class="hover:text-champagne-gold transition-all duration-300 hover:scale-110">About Us</a>
+                    <a href="#services" class="hover:text-champagne-gold transition-all duration-300 hover:scale-110">Services</a>
+                    <a href="#projects" class="hover:text-champagne-gold transition-all duration-300 hover:scale-110">Projects</a>
+                    <a href="#testimonials" class="hover:text-champagne-gold transition-all duration-300 hover:scale-110">Testimonials</a>
+                    <a href="#gallery" class="hover:text-champagne-gold transition-all duration-300 hover:scale-110">Gallery</a>
+                    <a href="#pricing" class="hover:text-champagne-gold transition-all duration-300 hover:scale-110">Pricing</a>
+                    <a href="#contact" class="hover:text-champagne-gold transition-all duration-300 hover:scale-110">Contact</a>
+                </nav>
+                
+                <!-- CTA Buttons -->
+                <div class="hidden md:flex space-x-3">
+                    <a href="https://wa.me/919617235577?text=Welcome%20to%20Ali%20Services!%20How%20can%20I%20help%20you?" 
+                       class="bg-lime-green text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-all duration-300 hover:scale-105 btn-glow">
+                        <i class="fab fa-whatsapp mr-1"></i>WhatsApp
+                    </a>
+                    <a href="mailto:tahaalihussainkhamgounwala@gmail.com" 
+                       class="bg-champagne-gold text-deep-teal px-4 py-2 rounded-lg hover:bg-yellow-500 transition-all duration-300 hover:scale-105 btn-glow">
+                        <i class="fas fa-envelope mr-1"></i>Email
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-champagne-gold hover:scale-110 transition-transform duration-300" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="mobile-menu mt-4 pb-4">
+                <nav class="flex flex-col space-y-3">
+                    <a href="#home" class="hover:text-champagne-gold transition-all duration-300">Home</a>
+                    <a href="#about" class="hover:text-champagne-gold transition-all duration-300">About Us</a>
+                    <a href="#services" class="hover:text-champagne-gold transition-all duration-300">Services</a>
+                    <a href="#projects" class="hover:text-champagne-gold transition-all duration-300">Projects</a>
+                    <a href="#testimonials" class="hover:text-champagne-gold transition-all duration-300">Testimonials</a>
+                    <a href="#gallery" class="hover:text-champagne-gold transition-all duration-300">Gallery</a>
+                    <a href="#pricing" class="hover:text-champagne-gold transition-all duration-300">Pricing</a>
+                    <a href="#contact" class="hover:text-champagne-gold transition-all duration-300">Contact</a>
+                </nav>
+                <div class="flex space-x-3 mt-4">
+                    <a href="https://wa.me/919617235577?text=Welcome%20to%20Ali%20Services!%20How%20can%20I%20help%20you?" 
+                       class="bg-lime-green text-white px-3 py-2 rounded text-sm hover:scale-105 transition-transform duration-300">WhatsApp</a>
+                    <a href="mailto:tahaalihussainkhamgounwala@gmail.com" 
+                       class="bg-champagne-gold text-deep-teal px-3 py-2 rounded text-sm hover:scale-105 transition-transform duration-300">Email</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20 parallax">
+        <div class="container mx-auto px-4 text-center text-ivory-white">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 animate-slide-up">
+                Reliable Electrical Solutions<br>
+                <span class="text-champagne-gold animate-glow">for Home & Business</span>
+            </h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto animate-fade-in" style="animation-delay: 0.3s;">
+                Professional electrical services with 24/7 emergency support. 
+                Certified electricians you can trust for all your electrical needs.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style="animation-delay: 0.6s;">
+                <button onclick="scrollToSection('contact')" 
+                        class="bg-champagne-gold text-deep-teal px-8 py-4 rounded-lg text-lg font-semibold hover:bg-yellow-500 transition-all duration-300 hover:scale-105 btn-glow animate-float">
+                    Get a Quote
+                </button>
+                <a href="tel:+919617235577" 
+                   class="bg-transparent border-2 border-champagne-gold text-champagne-gold px-8 py-4 rounded-lg text-lg font-semibold hover:bg-champagne-gold hover:text-deep-teal transition-all duration-300 hover:scale-105 animate-float" style="animation-delay: 0.5s;">
+                    Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="py-20 bg-ivory-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-deep-teal mb-4">About Ali Electric Service</h2>
+                <div class="w-24 h-1 bg-champagne-gold mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="scroll-animate">
+                    <h3 class="text-2xl font-semibold text-deep-teal mb-6">Experience & Expertise</h3>
+                    <p class="text-lg mb-6">
+                        With years of experience in the electrical industry, Ali Electric Service has become 
+                        a trusted name in Indore for reliable electrical solutions. We specialize in 
+                        residential, commercial, and industrial electrical services.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="bg-deep-teal text-ivory-white p-4 rounded-lg hover:scale-105 transition-transform duration-300">
+                            <div class="text-2xl font-bold text-champagne-gold animate-pulse-slow">500+</div>
+                            <div class="text-sm">Projects Completed</div>
+                        </div>
+                        <div class="bg-deep-teal text-ivory-white p-4 rounded-lg hover:scale-105 transition-transform duration-300">
+                            <div class="text-2xl font-bold text-champagne-gold animate-pulse-slow">24/7</div>
+                            <div class="text-sm">Emergency Service</div>
+                        </div>
+                        <div class="bg-deep-teal text-ivory-white p-4 rounded-lg hover:scale-105 transition-transform duration-300">
+                            <div class="text-2xl font-bold text-champagne-gold animate-pulse-slow">100%</div>
+                            <div class="text-sm">Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-animate image-hover rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Professional electrician at work" 
+                         class="w-full h-96 object-cover rounded-lg shadow-lg"
+                         onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section id="services" class="py-20 bg-slate-grey bg-opacity-5">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-deep-teal mb-4">Our Services</h2>
+                <div class="w-24 h-1 bg-champagne-gold mx-auto mb-8"></div>
+                <p class="text-lg max-w-2xl mx-auto">
+                    Comprehensive electrical services for all your needs
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card bg-ivory-white p-6 rounded-lg shadow-lg scroll-animate">
+                    <div class="image-hover mb-4 rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" 
+                             alt="Electrical Installation" 
+                             class="w-full h-48 object-cover"
+                             onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    </div>
+                    <h3 class="text-xl font-semibold text-deep-teal mb-3">Electrical Installations</h3>
+                    <p class="mb-4">Complete electrical installation services for new constructions and renovations.</p>
+                    <button onclick="openServiceModal('installations')" 
+                            class="bg-deep-teal text-ivory-white px-4 py-2 rounded hover:bg-opacity-80 transition-all duration-300 hover:scale-105">
+                        Get Service
+                    </button>
+                </div>
+                
+                <div class="service-card bg-ivory-white p-6 rounded-lg shadow-lg scroll-animate">
+                    <div class="image-hover mb-4 rounded-lg overflow-hidden">
+                        <img src="images/ali image.1.jpg" 
+                             alt="Electrical Wiring" 
+                             class="w-full h-48 object-cover"
+                             onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    </div>
+                    <h3 class="text-xl font-semibold text-deep-teal mb-3">Wiring & Rewiring</h3>
+                    <p class="mb-4">Professional wiring and rewiring services for homes and businesses.</p>
+                    <button onclick="openServiceModal('wiring')" 
+                            class="bg-deep-teal text-ivory-white px-4 py-2 rounded hover:bg-opacity-80 transition-all duration-300 hover:scale-105">
+                        Get Service
+                    </button>
+                </div>
+                
+                <div class="service-card bg-ivory-white p-6 rounded-lg shadow-lg scroll-animate">
+                    <div class="image-hover mb-4 rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="LED Lighting Solutions" 
+                             class="w-full h-48 object-cover"
+                             onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    </div>
+                    <h3 class="text-xl font-semibold text-deep-teal mb-3">Lighting Solutions</h3>
+                    <p class="mb-4">Modern lighting solutions including LED installations and smart lighting.</p>
+                    <button onclick="openServiceModal('lighting')" 
+                            class="bg-deep-teal text-ivory-white px-4 py-2 rounded hover:bg-opacity-80 transition-all duration-300 hover:scale-105">
+                        Get Service
+                    </button>
+                </div>
+                
+                <div class="service-card bg-ivory-white p-6 rounded-lg shadow-lg scroll-animate">
+                    <div class="image-hover mb-4 rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" 
+                             alt="Electrical Repairs" 
+                             class="w-full h-48 object-cover"
+                             onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    </div>
+                    <h3 class="text-xl font-semibold text-deep-teal mb-3">Repairs & Maintenance</h3>
+                    <p class="mb-4">Quick and reliable electrical repairs and maintenance services.</p>
+                    <button onclick="openServiceModal('repairs')" 
+                            class="bg-deep-teal text-ivory-white px-4 py-2 rounded hover:bg-opacity-80 transition-all duration-300 hover:scale-105">
+                        Get Service
+                    </button>
+                </div>
+                
+                <div class="service-card bg-ivory-white p-6 rounded-lg shadow-lg scroll-animate">
+                    <div class="image-hover mb-4 rounded-lg overflow-hidden">
+                        <img src="images/images2.jpeg" 
+                             alt="Emergency Electrical Service" 
+                             class="w-full h-48 object-cover"
+                             onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    </div>
+                    <h3 class="text-xl font-semibold text-deep-teal mb-3">Emergency Services</h3>
+                    <p class="mb-4">24/7 emergency electrical services for urgent repairs and issues.</p>
+                    <button onclick="openServiceModal('emergency')" 
+                            class="bg-deep-teal text-ivory-white px-4 py-2 rounded hover:bg-opacity-80 transition-all duration-300 hover:scale-105">
+                        Get Service
+                    </button>
+                </div>
+                
+                <div class="service-card bg-ivory-white p-6 rounded-lg shadow-lg scroll-animate">
+                    <div class="image-hover mb-4 rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Industrial Electrical Solutions" 
+                             class="w-full h-48 object-cover"
+                             onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    </div>
+                    <h3 class="text-xl font-semibold text-deep-teal mb-3">Industrial Solutions</h3>
+                    <p class="mb-4">Specialized electrical solutions for industrial and commercial facilities.</p>
+                    <button onclick="openServiceModal('industrial')" 
+                            class="bg-deep-teal text-ivory-white px-4 py-2 rounded hover:bg-opacity-80 transition-all duration-300 hover:scale-105">
+                        Get Service
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-deep-teal text-ivory-white parallax" style="background-image: linear-gradient(rgba(0, 77, 77, 0.9), rgba(0, 77, 77, 0.9)), url('https://images.unsplash.com/photo-1621905252472-e8592afb8f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold mb-4">Why Choose Ali Electric Service?</h2>
+                <div class="w-24 h-1 bg-champagne-gold mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center scroll-animate hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl text-champagne-gold mb-4 animate-float">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Experience</h3>
+                    <p>Years of experience in electrical services with proven track record.</p>
+                </div>
+                
+                <div class="text-center scroll-animate hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl text-champagne-gold mb-4 animate-float" style="animation-delay: 0.5s;">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Affordable Pricing</h3>
+                    <p>Competitive rates without compromising on quality and safety.</p>
+                </div>
+                
+                <div class="text-center scroll-animate hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl text-champagne-gold mb-4 animate-float" style="animation-delay: 1s;">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Certified Electricians</h3>
+                    <p>Licensed and certified professionals ensuring safe installations.</p>
+                </div>
+                
+                <div class="text-center scroll-animate hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl text-champagne-gold mb-4 animate-float" style="animation-delay: 1.5s;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">24/7 Emergency</h3>
+                    <p>Round-the-clock emergency services for urgent electrical issues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Contact CTA -->
+    <section class="py-12 bg-champagne-gold">
+        <div class="container mx-auto px-4 text-center scroll-animate">
+            <h3 class="text-2xl font-bold text-deep-teal mb-6 animate-pulse-slow">Need Electrical Service Right Now?</h3>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:+919617235577" 
+                   class="bg-deep-teal text-ivory-white px-6 py-3 rounded-lg font-semibold hover:bg-opacity-80 transition-all duration-300 hover:scale-105 animate-float">
+                    <i class="fas fa-phone mr-2"></i>Call Now
+                </a>
+                <a href="https://wa.me/919617235577?text=Welcome%20to%20Ali%20Services!%20How%20can%20I%20help%20you?" 
+                   class="bg-lime-green text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-all duration-300 hover:scale-105 animate-float" style="animation-delay: 0.5s;">
+                    <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                </a>
+                <a href="mailto:tahaalihussainkhamgounwala@gmail.com" 
+                   class="bg-slate-grey text-ivory-white px-6 py-3 rounded-lg font-semibold hover:bg-opacity-80 transition-all duration-300 hover:scale-105 animate-float" style="animation-delay: 1s;">
+                    <i class="fas fa-envelope mr-2"></i>Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-ivory-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-deep-teal mb-4">Our Recent Projects</h2>
+                <div class="w-24 h-1 bg-champagne-gold mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <div class="image-hover">
+                        <img src="images/Image3.jpeg" 
+                             alt="Residential Rewiring Project" 
+                             class="w-full h-48 object-cover"
+                             onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-deep-teal mb-2">Residential Rewiring</h3>
+                        <p class="text-slate-grey mb-4">Complete house rewiring with modern safety standards and LED lighting installation.</p>
+                        <span class="text-champagne-gold font-semibold">Completed: March 2024</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <div class="image-hover">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Commercial Installation Project" 
+                             class="w-full h-48 object-cover"
+                             onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-deep-teal mb-2">Commercial Installation</h3>
+                        <p class="text-slate-grey mb-4">Office building electrical installation with smart lighting and power distribution.</p>
+                        <span class="text-champagne-gold font-semibold">Completed: February 2024</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <div class="image-hover">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Industrial Setup Project" 
+                             class="w-full h-48 object-cover"
+                             onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-deep-teal mb-2">Industrial Setup</h3>
+                        <p class="text-slate-grey mb-4">Factory electrical setup with heavy-duty wiring and safety systems.</p>
+                        <span class="text-champagne-gold font-semibold">Completed: January 2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 bg-slate-grey bg-opacity-5">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-deep-teal mb-4">What Our Clients Say</h2>
+                <div class="w-24 h-1 bg-champagne-gold mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-ivory-white p-6 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <div class="flex text-champagne-gold mb-4">
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                    </div>
+                    <p class="mb-4">"Excellent service! Ali and his team completed our house wiring perfectly. Very professional and affordable."</p>
+                    <div class="font-semibold text-deep-teal">- Rajesh Kumar</div>
+                </div>
+                
+                <div class="bg-ivory-white p-6 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <div class="flex text-champagne-gold mb-4">
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                    </div>
+                    <p class="mb-4">"Quick response for emergency service. Fixed our electrical issue within hours. Highly recommended!"</p>
+                    <div class="font-semibold text-deep-teal">- Priya Sharma</div>
+                </div>
+                
+                <div class="bg-ivory-white p-6 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <div class="flex text-champagne-gold mb-4">
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                        <i class="fas fa-star animate-pulse-slow"></i>
+                    </div>
+                    <p class="mb-4">"Professional work on our office electrical installation. Clean, safe, and efficient service."</p>
+                    <div class="font-semibold text-deep-teal">- Amit Patel</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-20 bg-ivory-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-deep-teal mb-4">Our Work Gallery</h2>
+                <div class="w-24 h-1 bg-champagne-gold mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="aspect-square rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 scroll-animate image-hover" onclick="openLightbox('gallery1')">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" 
+                         alt="Electrical outlet installation" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                </div>
+                <div class="aspect-square rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 scroll-animate image-hover" onclick="openLightbox('gallery2')">
+                    <img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="LED lighting installation" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                </div>
+                <div class="aspect-square rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 scroll-animate image-hover" onclick="openLightbox('gallery3')">
+                    <img src="images/image4.jpg" 
+                         alt="Electrical wiring work" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                </div>
+                <div class="aspect-square rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 scroll-animate image-hover" onclick="openLightbox('gallery4')">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Residential electrical work" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                </div>
+                <div class="aspect-square rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 scroll-animate image-hover" onclick="openLightbox('gallery5')">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Commercial building electrical" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                </div>
+                <div class="aspect-square rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 scroll-animate image-hover" onclick="openLightbox('gallery6')">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Industrial electrical setup" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                </div>
+                <div class="aspect-square rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 scroll-animate image-hover" onclick="openLightbox('gallery7')">
+                    <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" 
+                         alt="Electrical maintenance work" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                </div>
+                <div class="aspect-square rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300 scroll-animate image-hover" onclick="openLightbox('gallery8')">
+                    <img src="images/image4.jpg" 
+                         alt="Emergency electrical service" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section id="pricing" class="py-20 bg-slate-grey bg-opacity-5">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-deep-teal mb-4">Our Pricing Plans</h2>
+                <div class="w-24 h-1 bg-champagne-gold mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-ivory-white p-8 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <h3 class="text-2xl font-bold text-deep-teal mb-4">Residential</h3>
+                    <div class="text-3xl font-bold text-champagne-gold mb-6 animate-pulse-slow">₹500<span class="text-lg text-slate-grey">/visit</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Basic electrical repairs</li>
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Switch & socket installation</li>
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Light fixture installation</li>
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Safety inspection</li>
+                    </ul>
+                    <button onclick="scrollToSection('contact')" class="w-full bg-deep-teal text-ivory-white py-3 rounded-lg hover:bg-opacity-80 transition-all duration-300 hover:scale-105">
+                        Get Started
+                    </button>
+                </div>
+                
+                <div class="bg-ivory-white p-8 rounded-lg shadow-lg border-2 border-champagne-gold relative hover:scale-105 transition-transform duration-300 scroll-animate animate-glow">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-champagne-gold text-deep-teal px-4 py-1 rounded-full text-sm font-semibold animate-bounce-slow">
+                        Most Popular
+                    </div>
+                    <h3 class="text-2xl font-bold text-deep-teal mb-4">Commercial</h3>
+                    <div class="text-3xl font-bold text-champagne-gold mb-6 animate-pulse-slow">₹1500<span class="text-lg text-slate-grey">/visit</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Complete electrical solutions</li>
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Wiring & rewiring</li>
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Panel upgrades</li>
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Emergency support</li>
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Maintenance contract</li>
+                    </ul>
+                    <button onclick="scrollToSection('contact')" class="w-full bg-champagne-gold text-deep-teal py-3 rounded-lg hover:bg-yellow-500 transition-all duration-300 hover:scale-105">
+                        Get Started
+                    </button>
+                </div>
+                
+                <div class="bg-ivory-white p-8 rounded-lg shadow-lg hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <h3 class="text-2xl font-bold text-deep-teal mb-4">Industrial</h3>
+                    <div class="text-3xl font-bold text-champagne-gold mb-6 animate-pulse-slow">Custom<span class="text-lg text-slate-grey"> Quote</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Heavy-duty installations</li>
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Industrial wiring</li>
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Safety systems</li>
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>24/7 support</li>
+                        <li><i class="fas fa-check text-champagne-gold mr-2"></i>Annual maintenance</li>
+                    </ul>
+                    <button onclick="scrollToSection('contact')" class="w-full bg-deep-teal text-ivory-white py-3 rounded-lg hover:bg-opacity-80 transition-all duration-300 hover:scale-105">
+                        Get Quote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="py-16 bg-champagne-gold">
+        <div class="container mx-auto px-4 text-center scroll-animate">
+            <h2 class="text-3xl font-bold text-deep-teal mb-4 animate-pulse-slow">Special Offers</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-deep-teal text-ivory-white p-6 rounded-lg hover:scale-105 transition-transform duration-300 animate-float">
+                    <h3 class="text-xl font-bold mb-2">New Customer Discount</h3>
+                    <p class="text-3xl font-bold text-champagne-gold mb-2 animate-pulse-slow">20% OFF</p>
+                    <p>First-time customers get 20% off on all services</p>
+                </div>
+                <div class="bg-deep-teal text-ivory-white p-6 rounded-lg hover:scale-105 transition-transform duration-300 animate-float" style="animation-delay: 0.5s;">
+                    <h3 class="text-xl font-bold mb-2">Emergency Service</h3>
+                    <p class="text-3xl font-bold text-champagne-gold mb-2 animate-pulse-slow">24/7</p>
+                    <p>No extra charges for emergency calls within city limits</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Tips -->
+    <section class="py-20 bg-ivory-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-deep-teal mb-4">Electrical Safety Tips</h2>
+                <div class="w-24 h-1 bg-champagne-gold mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center scroll-animate hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl text-champagne-gold mb-4 animate-float">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-deep-teal mb-2">Check Outlets</h3>
+                    <p class="text-slate-grey">Regularly inspect outlets for damage or loose connections.</p>
+                </div>
+                
+                <div class="text-center scroll-animate hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl text-champagne-gold mb-4 animate-float" style="animation-delay: 0.5s;">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-deep-teal mb-2">Avoid Water</h3>
+                    <p class="text-slate-grey">Never handle electrical equipment with wet hands.</p>
+                </div>
+                
+                <div class="text-center scroll-animate hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl text-champagne-gold mb-4 animate-float" style="animation-delay: 1s;">
+                        <i class="fas fa-fire-extinguisher"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-deep-teal mb-2">Fire Safety</h3>
+                    <p class="text-slate-grey">Install smoke detectors and keep fire extinguishers handy.</p>
+                </div>
+                
+                <div class="text-center scroll-animate hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl text-champagne-gold mb-4 animate-float" style="animation-delay: 1.5s;">
+                        <i class="fas fa-user-hard-hat"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-deep-teal mb-2">Professional Help</h3>
+                    <p class="text-slate-grey">Always call professionals for electrical repairs and installations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-slate-grey bg-opacity-5">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold text-deep-teal mb-4">Frequently Asked Questions</h2>
+                <div class="w-24 h-1 bg-champagne-gold mx-auto mb-8"></div>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="bg-ivory-white rounded-lg shadow hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <button class="w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(1)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-deep-teal">Do you provide 24/7 emergency services?</h3>
+                            <i class="fas fa-chevron-down text-champagne-gold transition-transform duration-300" id="faq-icon-1"></i>
+                        </div>
+                    </button>
+                    <div class="hidden px-6 pb-6" id="faq-content-1">
+                        <p class="text-slate-grey">Yes, we provide 24/7 emergency electrical services throughout Indore. Call us anytime for urgent electrical issues.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-ivory-white rounded-lg shadow hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <button class="w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(2)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-deep-teal">Are your electricians licensed and insured?</h3>
+                            <i class="fas fa-chevron-down text-champagne-gold transition-transform duration-300" id="faq-icon-2"></i>
+                        </div>
+                    </button>
+                    <div class="hidden px-6 pb-6" id="faq-content-2">
+                        <p class="text-slate-grey">Yes, all our electricians are licensed, certified, and fully insured for your peace of mind and safety.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-ivory-white rounded-lg shadow hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <button class="w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(3)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-deep-teal">What areas do you serve?</h3>
+                            <i class="fas fa-chevron-down text-champagne-gold transition-transform duration-300" id="faq-icon-3"></i>
+                        </div>
+                    </button>
+                    <div class="hidden px-6 pb-6" id="faq-content-3">
+                        <p class="text-slate-grey">We serve Indore and surrounding areas. Contact us to confirm service availability in your specific location.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-ivory-white rounded-lg shadow hover:scale-105 transition-transform duration-300 scroll-animate">
+                    <button class="w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(4)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-deep-teal">Do you provide free estimates?</h3>
+                            <i class="fas fa-chevron-down text-champagne-gold transition-transform duration-300" id="faq-icon-4"></i>
+                        </div>
+                    </button>
+                    <div class="hidden px-6 pb-6" id="faq-content-4">
+                        <p class="text-slate-grey">Yes, we provide free estimates for all electrical work. Contact us to schedule an assessment of your electrical needs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-deep-teal text-ivory-white parallax" style="background-image: linear-gradient(rgba(0, 77, 77, 0.9), rgba(0, 77, 77, 0.9)), url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 scroll-animate">
+                <h2 class="text-4xl font-bold mb-4">Contact Us</h2>
+                <div class="w-24 h-1 bg-champagne-gold mx-auto mb-8"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="scroll-animate">
+                    <h3 class="text-2xl font-semibold mb-6 text-champagne-gold">Get In Touch</h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center hover:scale-105 transition-transform duration-300">
+                            <i class="fas fa-phone text-champagne-gold mr-4 text-xl animate-float"></i>
+                            <div>
+                                <div class="font-semibold">Phone</div>
+                                <a href="tel:+919617235577" class="hover:text-champagne-gold transition">+91 9617235577</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center hover:scale-105 transition-transform duration-300">
+                            <i class="fas fa-envelope text-champagne-gold mr-4 text-xl animate-float" style="animation-delay: 0.5s;"></i>
+                            <div>
+                                <div class="font-semibold">Email</div>
+                                <a href="mailto:tahaalihussainkhamgounwala@gmail.com" class="hover:text-champagne-gold transition">tahaalihussainkhamgounwala@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center hover:scale-105 transition-transform duration-300">
+                            <i class="fas fa-map-marker-alt text-champagne-gold mr-4 text-xl animate-float" style="animation-delay: 1s;"></i>
+                            <div>
+                                <div class="font-semibold">Address</div>
+                                <div>Noorani Nagar, Indore (MP)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center hover:scale-105 transition-transform duration-300">
+                            <i class="fab fa-whatsapp text-champagne-gold mr-4 text-xl animate-float" style="animation-delay: 1.5s;"></i>
+                            <div>
+                                <div class="font-semibold">WhatsApp</div>
+                                <a href="https://wa.me/919617235577?text=Welcome%20to%20Ali%20Services!%20How%20can%20I%20help%20you?" class="hover:text-champagne-gold transition">Chat with us</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Map -->
+                    <div class="bg-slate-grey rounded-lg p-8 text-center hover:scale-105 transition-transform duration-300">
+                        <i class="fas fa-map text-4xl text-champagne-gold mb-4 animate-float"></i>
+                        <h4 class="text-lg font-semibold mb-2">Location Map</h4>
+                        <p>Noorani Nagar, Indore (MP)</p>
+                        <button onclick="openMap()" class="mt-4 bg-champagne-gold text-deep-teal px-4 py-2 rounded hover:bg-yellow-500 transition-all duration-300 hover:scale-105">
+                            View on Map
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="scroll-animate">
+                    <h3 class="text-2xl font-semibold mb-6 text-champagne-gold">Book Appointment</h3>
+                    <form class="space-y-4" onsubmit="submitAppointment(event)">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Your Name" required 
+                                   class="w-full p-3 rounded bg-ivory-white text-slate-grey focus:outline-none focus:ring-2 focus:ring-champagne-gold transition-all duration-300 hover:scale-105">
+                            <input type="tel" placeholder="Phone Number" required 
+                                   class="w-full p-3 rounded bg-ivory-white text-slate-grey focus:outline-none focus:ring-2 focus:ring-champagne-gold transition-all duration-300 hover:scale-105">
+                        </div>
+                        <input type="email" placeholder="Email Address" required 
+                               class="w-full p-3 rounded bg-ivory-white text-slate-grey focus:outline-none focus:ring-2 focus:ring-champagne-gold transition-all duration-300 hover:scale-105">
+                        <select required class="w-full p-3 rounded bg-ivory-white text-slate-grey focus:outline-none focus:ring-2 focus:ring-champagne-gold transition-all duration-300 hover:scale-105">
+                            <option value="">Select Service</option>
+                            <option value="installation">Electrical Installation</option>
+                            <option value="wiring">Wiring & Rewiring</option>
+                            <option value="lighting">Lighting Solutions</option>
+                            <option value="repair">Repairs & Maintenance</option>
+                            <option value="emergency">Emergency Service</option>
+                        </select>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="date" required 
+                                   class="w-full p-3 rounded bg-ivory-white text-slate-grey focus:outline-none focus:ring-2 focus:ring-champagne-gold transition-all duration-300 hover:scale-105">
+                            <input type="time" required 
+                                   class="w-full p-3 rounded bg-ivory-white text-slate-grey focus:outline-none focus:ring-2 focus:ring-champagne-gold transition-all duration-300 hover:scale-105">
+                        </div>
+                        <textarea placeholder="Additional Details" rows="4" 
+                                  class="w-full p-3 rounded bg-ivory-white text-slate-grey focus:outline-none focus:ring-2 focus:ring-champagne-gold transition-all duration-300 hover:scale-105"></textarea>
+                        <button type="submit" class="w-full bg-champagne-gold text-deep-teal py-3 rounded-lg font-semibold hover:bg-yellow-500 transition-all duration-300 hover:scale-105 btn-glow">
+                            Book Appointment
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call Back Request -->
+    <section class="py-16 bg-champagne-gold">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto text-center scroll-animate">
+                <h3 class="text-2xl font-bold text-deep-teal mb-4 animate-pulse-slow">Request a Call Back</h3>
+                <p class="text-deep-teal mb-6">Can't talk right now? We'll call you back at your convenience.</p>
+                <form class="flex flex-col sm:flex-row gap-4" onsubmit="submitCallback(event)">
+                    <input type="tel" placeholder="Your Phone Number" required 
+                           class="flex-1 p-3 rounded text-slate-grey focus:outline-none focus:ring-2 focus:ring-deep-teal transition-all duration-300 hover:scale-105">
+                    <button type="submit" class="bg-deep-teal text-ivory-white px-6 py-3 rounded font-semibold hover:bg-opacity-80 transition-all duration-300 hover:scale-105">
+                        Request Call Back
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-grey text-ivory-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="scroll-animate">
+                    <div class="text-2xl font-bold text-champagne-gold mb-4 animate-pulse-slow">
+                        <i class="fas fa-bolt mr-2 animate-bounce-slow"></i>Ali Electric Service
+                    </div>
+                    <p class="mb-4">Professional electrical services for residential, commercial, and industrial needs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-champagne-gold hover:text-yellow-500 transition-all duration-300 hover:scale-110">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-champagne-gold hover:text-yellow-500 transition-all duration-300 hover:scale-110">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="https://wa.me/919617235577" class="text-champagne-gold hover:text-yellow-500 transition-all duration-300 hover:scale-110">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="scroll-animate">
+                    <h4 class="text-lg font-semibold text-champagne-gold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-champagne-gold transition-all duration-300 hover:scale-105">Home</a></li>
+                        <li><a href="#about" class="hover:text-champagne-gold transition-all duration-300 hover:scale-105">About Us</a></li>
+                        <li><a href="#services" class="hover:text-champagne-gold transition-all duration-300 hover:scale-105">Services</a></li>
+                        <li><a href="#projects" class="hover:text-champagne-gold transition-all duration-300 hover:scale-105">Projects</a></li>
+                        <li><a href="#contact" class="hover:text-champagne-gold transition-all duration-300 hover:scale-105">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="scroll-animate">
+                    <h4 class="text-lg font-semibold text-champagne-gold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li class="hover:text-champagne-gold transition-all duration-300">Electrical Installations</li>
+                        <li class="hover:text-champagne-gold transition-all duration-300">Wiring & Rewiring</li>
+                        <li class="hover:text-champagne-gold transition-all duration-300">Lighting Solutions</li>
+                        <li class="hover:text-champagne-gold transition-all duration-300">Emergency Services</li>
+                        <li class="hover:text-champagne-gold transition-all duration-300">Maintenance</li>
+                    </ul>
+                </div>
+                
+                <div class="scroll-animate">
+                    <h4 class="text-lg font-semibold text-champagne-gold mb-4">Contact Info</h4>
+                    <div class="space-y-2">
+                        <div class="hover:text-champagne-gold transition-all duration-300"><i class="fas fa-phone mr-2"></i>+91 9617235577</div>
+                        <div class="hover:text-champagne-gold transition-all duration-300"><i class="fas fa-envelope mr-2"></i>tahaalihussainkhamgounwala@gmail.com</div>
+                        <div class="hover:text-champagne-gold transition-all duration-300"><i class="fas fa-map-marker-alt mr-2"></i>Noorani Nagar, Indore (MP)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-grey border-opacity-30 mt-8 pt-8 text-center scroll-animate">
+                <p>&copy; 2024 Ali Electric Service. All rights reserved. | Professional Electrical Solutions</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" alt="Gallery Image">
+        <div class="text-center mt-4">
+            <h3 id="lightbox-title" class="text-2xl font-bold text-ivory-white mb-2"></h3>
+            <p id="lightbox-description" class="text-ivory-white"></p>
+        </div>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="lightbox">
+        <span class="close" onclick="closeServiceModal()">&times;</span>
+        <div class="lightbox-content bg-ivory-white rounded-lg p-8 text-slate-grey max-w-md mx-auto mt-20">
+            <h3 id="modal-title" class="text-2xl font-bold text-deep-teal mb-4">Service Request</h3>
+            <p id="modal-description" class="mb-6">Contact us to get this service.</p>
+            <div class="flex flex-col gap-3">
+                <a href="tel:+919617235577" class="bg-deep-teal text-ivory-white px-6 py-3 rounded-lg text-center hover:bg-opacity-80 transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-phone mr-2"></i>Call Now
+                </a>
+                <a href="https://wa.me/919617235577?text=I need electrical service" class="bg-lime-green text-white px-6 py-3 rounded-lg text-center hover:bg-green-600 transition-all duration-300 hover:scale-105">
+                    <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                </a>
+                <button onclick="scrollToSection('contact'); closeServiceModal();" class="bg-champagne-gold text-deep-teal px-6 py-3 rounded-lg hover:bg-yellow-500 transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-calendar mr-2"></i>Book Appointment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // FAQ toggle with animation
+        function toggleFAQ(index) {
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Lightbox functionality with real images
+        function openLightbox(galleryId) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const title = document.getElementById('lightbox-title');
+            const description = document.getElementById('lightbox-description');
+            
+            const galleryData = {
+                gallery1: { 
+                    src: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80',
+                    title: 'Electrical Installation', 
+                    desc: 'Professional outlet and switch installation' 
+                },
+                gallery2: { 
+                    src: 'https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+                    title: 'LED Lighting', 
+                    desc: 'Modern LED lighting solutions' 
+                },
+                gallery3: { 
+                    src: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+                    title: 'Electrical Repair', 
+                    desc: 'Expert electrical repair services' 
+                },
+                gallery4: { 
+                    src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+                    title: 'Residential Work', 
+                    desc: 'Complete home electrical solutions' 
+                },
+                gallery5: { 
+                    src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+                    title: 'Commercial Project', 
+                    desc: 'Office building electrical installation' 
+                },
+                gallery6: { 
+                    src: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+                    title: 'Industrial Setup', 
+                    desc: 'Heavy-duty industrial electrical work' 
+                },
+                gallery7: { 
+                    src: 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80',
+                    title: 'Maintenance', 
+                    desc: 'Regular electrical maintenance services' 
+                },
+                gallery8: { 
+                    src: 'https://images.unsplash.com/photo-1609220136736-443140cffec6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+                    title: 'Emergency Service', 
+                    desc: '24/7 emergency electrical repairs' 
+                }
+            };
+            
+            const data = galleryData[galleryId];
+            img.src = data.src;
+            img.alt = data.title;
+            title.textContent = data.title;
+            description.textContent = data.desc;
+            
+            lightbox.style.display = 'block';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        // Service modal
+        function openServiceModal(serviceType) {
+            const modal = document.getElementById('serviceModal');
+            const title = document.getElementById('modal-title');
+            const description = document.getElementById('modal-description');
+            
+            const serviceData = {
+                installations: { title: 'Electrical Installations', desc: 'Get professional electrical installation services for your property.' },
+                wiring: { title: 'Wiring & Rewiring', desc: 'Expert wiring and rewiring services for safe electrical systems.' },
+                lighting: { title: 'Lighting Solutions', desc: 'Modern lighting solutions including LED and smart lighting.' },
+                repairs: { title: 'Repairs & Maintenance', desc: 'Quick and reliable electrical repair and maintenance services.' },
+                emergency: { title: 'Emergency Services', desc: '24/7 emergency electrical services for urgent issues.' },
+                industrial: { title: 'Industrial Solutions', desc: 'Specialized electrical solutions for industrial facilities.' }
+            };
+            
+            const data = serviceData[serviceType];
+            title.textContent = data.title;
+            description.textContent = data.desc;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeServiceModal() {
+            document.getElementById('serviceModal').style.display = 'none';
+        }
+
+        // Form submissions
+        function submitAppointment(event) {
+            event.preventDefault();
+            alert('Thank you for your appointment request! We will contact you soon to confirm the details.');
+            event.target.reset();
+        }
+
+        function submitCallback(event) {
+            event.preventDefault();
+            alert('Thank you! We will call you back within 30 minutes.');
+            event.target.reset();
+        }
+
+        // Open map
+        function openMap() {
+            window.open('https://maps.google.com/?q=Noorani+Nagar+Indore+MP', '_blank');
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const lightbox = document.getElementById('lightbox');
+            const serviceModal = document.getElementById('serviceModal');
+            
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+            if (event.target === serviceModal) {
+                closeServiceModal();
+            }
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-xl');
+            } else {
+                header.classList.remove('shadow-xl');
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll-animate elements
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add loading animation
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'977d7d7c032dc6aa',t:'MTc1NjY1MzM5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
